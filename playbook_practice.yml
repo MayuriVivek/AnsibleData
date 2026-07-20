@@ -1,0 +1,26 @@
+---
+- name: This is to create users
+  hosts: all
+  become: true
+  tasks:
+    - name: 1st task to create Rohit user
+      user: name=Rohit
+    - name: 2nd task to create Vinit user
+      user: 
+        name: Vinit
+    - name: 3rd task to create file 
+      file:
+        path: /home/ansadmin/TestFile
+        state: touch
+    - name: 4th task is to create directory
+      file:
+        path: /home/ansadmin/TestDir
+        state: directory
+    - name: 5th task is to copy index file
+      copy:
+        src: /home/ansadmin/index.html
+        dest: /home/ansadmin/
+    - name: 6th task is to install 
+      package:
+          name: tree
+          state: present

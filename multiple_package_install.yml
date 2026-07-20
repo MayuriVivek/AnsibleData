@@ -1,0 +1,13 @@
+---
+- name: Add list of packages
+  hosts: all
+  become: true
+  tasks:
+    - name: install multiple packages
+      package:
+        name: "{{item}}"
+        state: present
+      loop:
+        - git
+        - tree
+        - make

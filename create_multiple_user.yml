@@ -1,0 +1,14 @@
+---
+- name: Add list of users
+  hosts: all
+  become: true
+  tasks:
+    - name: add multiple users
+      user:
+        name: "{{item}}"
+        state: present
+      loop: 
+        - Raj
+        - Sai
+        - Hari
+        - Rohit

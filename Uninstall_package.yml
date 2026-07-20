@@ -1,0 +1,15 @@
+---
+- name: uninstall packages
+  hosts: all
+  become: true
+  tasks:
+    - name: stop service
+      service:
+        name: httpd
+        state: stopped
+      ignore_errors: yes
+    - name: uninstall pckage
+      package:
+        name: httpd
+        state: absent
+  

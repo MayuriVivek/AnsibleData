@@ -1,0 +1,22 @@
+---
+- name: this to install pkg
+  hosts: all
+  become: true
+  tasks:
+    - name: instll httpd
+      package:
+        name: httpd
+        state: installed
+      notify: start service
+      when: ansible_os_family== "RedHat"
+    - name: instll apache2
+      package:
+        name: apache2
+        state: present
+      when: ansible_os_family== "Debian"
+
+  handlers:
+    - name: start service
+      service:
+        name: httpd
+        state: started

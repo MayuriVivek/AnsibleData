@@ -1,0 +1,17 @@
+---
+- name: create user by using child file
+  hosts: all
+  become: true
+  vars_files:
+    - user_variables_child.yml
+  tasks:
+    - name: create user {{user1}}
+      user:
+        name: "{{user1}}"
+    - name: create user {{user2}}
+      user:
+        name: "{{user2}}"
+    - name: create user {{user3}}
+      user:
+        name: "{{user3}}"
+  

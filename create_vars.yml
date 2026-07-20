@@ -1,0 +1,19 @@
+---
+- name: Define variables
+  hosts: all
+  become: true
+  vars:
+    user1: vivek
+    user2: Mayuri
+    user3: kdk
+  tasks:
+    - name: create user {{user1}}
+      user:
+        name: "{{user1}}"
+    - name: create user {{user2}}
+      user:
+        name: "{{user2}}"
+    - name: create user {{user3}}
+      user:
+        name: "{{user3}}"
+
